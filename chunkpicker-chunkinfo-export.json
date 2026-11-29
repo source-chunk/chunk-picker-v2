@@ -135491,7 +135491,7 @@
 						"Rainbow crab (Hunter)": 15
 					},
 					"Object": {
-						"Cooking spot space": 1,
+						"Cooking pot space": 1,
 						"Hole (Crab trapping)": 5,
 						"Lockbox (The Crown Jewel)": 1,
 						"Mooring point (scenery)": 1,
@@ -144339,7 +144339,7 @@
 						"Tool Leprechaun": 1
 					},
 					"Object": {
-						"Cooking spot space": 1,
+						"Cooking pot space": 1,
 						"Fishing spot (big net, harpoon)": 2,
 						"Fishing spot (cage, harpoon)": 2,
 						"Flax": 6,
