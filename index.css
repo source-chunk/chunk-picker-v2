@@ -1172,7 +1172,7 @@ button.menu2 {
     width: 45%;
     margin: auto;
     text-align: center;
-    margin-top: 4%;
+    margin-top: 1%;
     box-shadow: 3px 3px 3px 3px rgba(0, 0, 0, 150);
     background-color: var(--color6);
 }
@@ -2052,7 +2052,7 @@ input#searchPlayerMaps {
     font-size: 2vw;
 }
 
-.mid-err, .pin-err, .url-err {
+.mid-err, .pin-err, .url-err, .new-pin-err, .new-pin-2-err, .create-pin-err, .create-pin-2-err {
     color: red;
     visibility: hidden;
     margin-bottom: 10px;

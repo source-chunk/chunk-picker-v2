@@ -1535,7 +1535,7 @@ let topbarElements = {
     'Sandbox Mode': `<div><span class='noscroll' onclick="enableTestMode()"><i class="gosandbox fa-solid fa-flask" title='Sandbox Mode'></i></span></div>`,
 };
 
-let currentVersion = '6.10.12';
+let currentVersion = '6.10.13';
 let currentEnforcedVersion = '6.9.45';
 let patchNotesVersion = '6.9.12';
 let updateLevel = 'createdPOF-fix';
@@ -1717,7 +1717,7 @@ mapImg.addEventListener("load", e => {
         centerCanvas('quick');
     }
 });
-mapImg.src = "osrs_world_map.png?v=6.10.12";
+mapImg.src = "osrs_world_map.png?v=6.10.13";
 
 // Rounded rectangle
 CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -3652,7 +3652,7 @@ let calcCurrentChallengesCanvas = function(useOld, proceed, fromLoadData, inputT
         setCalculating('.panel-active', useOld);
         setCurrentChallenges(['No tasks currently backlogged.'], ['No tasks currently completed.'], true, true);
         myWorker.terminate();
-        myWorker = new Worker("./worker.js?v=6.10.12");
+        myWorker = new Worker("./worker.js?v=6.10.13");
         myWorker.onmessage = workerOnMessage;
         myWorker.postMessage({
             type: 'current',
@@ -4016,8 +4016,8 @@ $(document).ready(function() {
 // ------------------------------------------------------------
 
 // Recieve message from worker
-let myWorker = new Worker("./worker.js?v=6.10.12");
-let myWorker2 = new Worker("./worker.js?v=6.10.12");
+let myWorker = new Worker("./worker.js?v=6.10.13");
+let myWorker2 = new Worker("./worker.js?v=6.10.13");
 let workerOnMessage = function(e) {
     if (e.data.type === 'reload') {
         window.location.reload();
@@ -4311,10 +4311,29 @@ $(document).ready(function() {
     });
 
     $('.pin.new').on('input', function(e) {
-        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i) || e.target.value.length > 16) {
-            $(this).val(prevValuePinNew);
+        prevValuePinNew = e.target.value;
+        if (prevValuePin2New.length >= 4) {
+            if (prevValuePinNew !== prevValuePin2New) {
+                $('.pin2.new').addClass('wrong');
+                $('.create-pin-2-err').css('visibility', 'visible');
+            } else {
+                $('.pin2.new').removeClass('wrong');
+                $('.create-pin-2-err').css('visibility', 'hidden');
+            }
+        }
+        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i)) {
+            $('.pin.new').addClass('wrong');
+            $('.create-pin-err').css('visibility', 'visible').text('Invalid character in password.');
+            pinNewGood = false;
+            $('#create2').prop('disabled', true);
+        } else if (e.target.value.length > 16) {
+            $('.pin.new').addClass('wrong');
+            $('.create-pin-err').css('visibility', 'visible').text('Password must be 16 characters or less.');
+            pinNewGood = false;
+            $('#create2').prop('disabled', true);
         } else {
-            prevValuePinNew = e.target.value;
+            $('.pin.new').removeClass('wrong');
+            $('.create-pin-err').css('visibility', 'hidden');
             if (e.target.value.length >= 4 && e.target.value.length <= 16) {
                 pinNewGood = true;
                 $('#create2').prop('disabled', !(pinNewGood && pin2NewGood && prevValuePinNew === prevValuePin2New));
@@ -4326,17 +4345,21 @@ $(document).ready(function() {
     });
 
     $('.pin2.new').on('input', function(e) {
-        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i) || e.target.value.length > 16) {
-            $(this).val(prevValuePin2New);
-        } else {
-            prevValuePin2New = e.target.value;
-            if (e.target.value.length >= 4 && e.target.value.length <= 16) {
-                pin2NewGood = true;
-                $('#create2').prop('disabled', !(pinNewGood && pin2NewGood && prevValuePinNew === prevValuePin2New));
-            } else {
-                pin2NewGood = false;
-                $('#create2').prop('disabled', true);
+        prevValuePin2New = e.target.value;
+        $('.pin2.new').removeClass('wrong');
+        $('.create-pin-2-err').css('visibility', 'hidden');
+        if (prevValuePin2New.length >= 4) {
+            if (prevValuePinNew !== prevValuePin2New) {
+                $('.pin2.new').addClass('wrong');
+                $('.create-pin-2-err').css('visibility', 'visible');
             }
+        }
+        if (e.target.value.length >= 4 && e.target.value.length <= 16) {
+            pin2NewGood = true;
+            $('#create2').prop('disabled', !(pinNewGood && pin2NewGood && prevValuePinNew === prevValuePin2New));
+        } else {
+            pin2NewGood = false;
+            $('#create2').prop('disabled', true);
         }
     });
 
@@ -4356,30 +4379,22 @@ $(document).ready(function() {
     });
 
     $('.lock-pin').on('input', function(e) {
-        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i) || e.target.value.length > 16) {
-            $(this).val(prevValueLockPin);
+        prevValueLockPin = e.target.value;
+        if (e.target.value.length >= 4) {
+            $('#lock-unlock').prop('disabled', false);
+            $('.lock-pin').removeClass('wrong');
         } else {
-            prevValueLockPin = e.target.value;
-            if (e.target.value.length >= 4 && e.target.value.length <= 16) {
-                $('#lock-unlock').prop('disabled', false);
-                $('.lock-pin').removeClass('wrong');
-            } else {
-                $('#lock-unlock').prop('disabled', true);
-            }
+            $('#lock-unlock').prop('disabled', true);
         }
     });
 
     $('.pin.entry').on('input', function(e) {
-        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i) || e.target.value.length > 16) {
-            $(this).val(prevValueLockPin);
+        prevValueLockPin = e.target.value;
+        if (e.target.value.length >= 4) {
+            $('#unlock-entry').prop('disabled', false);
+            $('.pin.entry').removeClass('wrong');
         } else {
-            prevValueLockPin = e.target.value;
-            if (e.target.value.length >= 4 && e.target.value.length <= 16) {
-                $('#unlock-entry').prop('disabled', false);
-                $('.pin.entry').removeClass('wrong');
-            } else {
-                $('#unlock-entry').prop('disabled', true);
-            }
+            $('#unlock-entry').prop('disabled', true);
         }
     });
 
@@ -4416,10 +4431,29 @@ $(document).ready(function() {
     });
 
     $('.pin.old2.second').on('input', function(e) {
-        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i) || e.target.value.length > 16) {
-            $(this).val(prevValuePinOld2Second);
+        prevValuePinOld2Second = e.target.value;
+        if (prevValuePinOld2Third.length >= 4) {
+            if (prevValuePinOld2Second !== prevValuePinOld2Third) {
+                $('.pin.old2.third').addClass('wrong');
+                $('.new-pin-2-err').css('visibility', 'visible');
+            } else {
+                $('.pin.old2.third').removeClass('wrong');
+                $('.new-pin-2-err').css('visibility', 'hidden');
+            }
+        }
+        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i)) {
+            $('.pin.old2.second').addClass('wrong');
+            $('.new-pin-err').css('visibility', 'visible').text('Invalid character in password.');
+            pin2SecondGood = false;
+            $('#change-pin').prop('disabled', true);
+        } else if (e.target.value.length > 16) {
+            $('.pin.old2.second').addClass('wrong');
+            $('.new-pin-err').css('visibility', 'visible').text('Password must be 16 characters or less.');
+            pin2SecondGood = false;
+            $('#change-pin').prop('disabled', true);
         } else {
-            prevValuePinOld2Second = e.target.value;
+            $('.pin.old2.second').removeClass('wrong');
+            $('.new-pin-err').css('visibility', 'hidden');
             if (e.target.value.length >= 4 && e.target.value.length <= 16) {
                 pin2SecondGood = true;
                 checkIfGood2();
@@ -4431,18 +4465,14 @@ $(document).ready(function() {
     });
 
     $('.pin.old2.third').on('input', function(e) {
-        if (!e.target.value.match(/^[a-z0-9\!\"\;\#\$\%\&\'\(\)\*\+\,\-\.\/\:\;\<\=\>\?\@\[\]\^\_\`\{\|\}\~]*$/i) || e.target.value.length > 16) {
-            $(this).val(prevValuePinOld2Third);
-        } else {
-            prevValuePinOld2Third = e.target.value;
-            if (e.target.value.length >= 4 && e.target.value.length <= 16) {
-                pin2ThirdGood = true;
-                checkIfGood2();
-            } else {
-                pin2ThirdGood = false;
-                $('#change-pin').prop('disabled', true);
-            }
+        prevValuePinOld2Third = e.target.value;
+        pin2ThirdGood = false;
+        $('.pin.old2.third').removeClass('wrong');
+        $('.new-pin-2-err').css('visibility', 'hidden');
+        if (prevValuePinOld2Third.length >= 4) {
+            pin2ThirdGood = true;
         }
+        checkIfGood2();
     });
 
     $('.url').on('input', function(e) {
@@ -5276,7 +5306,12 @@ let nextPage = function(page) {
         $('#create2').prop('disabled', true);
         $('.entry-home-menu-container').hide();
         $('#page2a').show();
-        $('.pin').focus();
+        prevValuePinNew = '';
+        prevValuePin2New = '';
+        $('.pin.new, .pin2.new').removeClass('wrong');
+        $('.create-pin-err, .create-pin-2-err').css('visibility', 'hidden');
+        $('.pin2').val('');
+        $('.pin').val('').focus();
     } else if (page === 'create2') {
         $('#create2').prop('disabled', true).html('<i class="spin fa-solid fa-spinner"></i>');
         pin = $('.pin.new').val();
@@ -7196,7 +7231,7 @@ let calcFutureChallenges = function() {
     }
     tempSections = combineJSONs(tempSections, manualSections);
     myWorker2.terminate();
-    myWorker2 = new Worker("./worker.js?v=6.10.12");
+    myWorker2 = new Worker("./worker.js?v=6.10.13");
     myWorker2.onmessage = workerOnMessage;
     myWorker2.postMessage({
         type: 'future',
@@ -14080,7 +14115,14 @@ let checkIfGood2 = function() {
         $('#change-pin').prop('disabled', false);
         $('.mid-err').css('visibility', 'hidden');
         $('.pin-err').css('visibility', 'hidden');
+        $('.pin.old2.third').removeClass('wrong');
+        $('.new-pin-2-err').css('visibility', 'hidden');
+        return;
+    } else if (prevValuePinOld2Second !== prevValuePinOld2Third && !!prevValuePinOld2Third && prevValuePinOld2Third.length >= 4) {
+        $('.pin.old2.third').addClass('wrong');
+        $('.new-pin-2-err').css('visibility', 'visible');
     }
+    $('#change-pin').prop('disabled', true);
 }
 
 // Checks if the map id is good and there is a friend name
