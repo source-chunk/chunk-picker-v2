@@ -210791,7 +210791,7 @@
 				"1": "1/100"
 			},
 			"RareSeedDropTable+": {
-				"1": "2/100"
+				"3": "2/100"
 			}
 		},
 		"Saradomin priest": {
@@ -253582,16 +253582,16 @@
 			},
 			"Chest (Prison of Raeun)": {
 				"Coins": {
-					"10000-20000": "Unknow"
+					"10000-20000": "1/5"
 				},
 				"Fremennik graceful ornament kit": {
-					"1": "Unknown"
+					"1": "1/36"
 				},
 				"Fremennik sail fabric": {
-					"1": "Unknown"
+					"1": "1/200"
 				},
 				"Sunken treasure": {
-					"1": "Unknown"
+					"1": "4/5"
 				}
 			},
 			"Sigmund": {
