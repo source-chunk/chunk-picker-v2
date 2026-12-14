@@ -6759,6 +6759,8 @@
   "Unlock the elemental upgrade from the ~|fragment of living earth|~": "t_50350",
   "Unlock the elemental upgrade from the ~|fragment of burning fire|~": "t_50351",
   "Loot all the chests and barrels on ~|The Graveyard|~": "t_50488",
+  "Permanently cure ~|Razmire Keelgan|~ with Serum 208": "t_50514",
+  "Permanently cure ~|Ulsquire Shauncy|~ with Serum 208": "t_50515",
   "~|STASH#Beginner|~: Aris's tent (Varrock)": "t_5708",
   "~|STASH#Beginner|~: Bob's Brilliant Axes in Lumbridge": "t_5709",
   "~|STASH#Beginner|~: Iffie Nitter in Varrock": "t_5710",
@@ -49952,5 +49954,5 @@
   "Honest Jimmy's House of Stuff.: ~|Rum (Trouble Brewing)|~": "t_45427",
   "Honest Jimmy's House of Stuff.: ~|The stuff|~": "t_45428",
   "Honest Jimmy's House of Stuff.: ~|Treasure flag|~": "t_45429",
-  "currentNextIndex": 50514
+  "currentNextIndex": 50516
 }

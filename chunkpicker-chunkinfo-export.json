@@ -78574,6 +78574,22 @@
 				"Chunks": ["11070-1"],
 				"Not F2P": true
 			},
+			"Permanently cure ~|Razmire Keelgan|~ with Serum 208": {
+				"Category": ["Money Unlockables"],
+				"Label": "Permanent Unlockables",
+				"Items": ["Serum 207 (3)*"],
+				"NPCs": ["Razmire Keelgan#Afflicted"],
+				"Objects": ["Broken Fire altar"],
+				"Not F2P": true
+			},
+			"Permanently cure ~|Ulsquire Shauncy|~ with Serum 208": {
+				"Category": ["Money Unlockables"],
+				"Label": "Permanent Unlockables",
+				"Items": ["Serum 207 (3)*"],
+				"NPCs": ["Ulsquire Shauncy#Afflicted"],
+				"Objects": ["Broken Fire altar"],
+				"Not F2P": true
+			},
 			"~|STASH#Beginner|~: Aris's tent (Varrock)": {
 				"Category": ["Fill Stash"],
 				"Label": "Fill Stashes",
@@ -167283,10 +167299,10 @@
 						"Loar Shade": 25
 					},
 					"NPC": {
-						"Afflicted(Razmire)": 1,
-						"Afflicted(Ulsquire)": 1,
-						"Razmire": 1,
-						"Ulsquire": 1
+						"Razmire Keelgan": 1,
+						"Razmire Keelgan#Afflicted": 1,
+						"Ulsquire Shauncy": 1,
+						"Ulsquire Shauncy#Afflicted": 1
 					},
 					"Object": {
 						"Broken Fire altar": 1,
