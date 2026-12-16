@@ -166622,6 +166622,9 @@
 						"Stepping stone": 1,
 						"Swamp bubbles": 16
 					},
+					"Spawn": {
+						"Swamp tar": 10
+					},
 					"Clue": {
 						"medium": 1
 					}
